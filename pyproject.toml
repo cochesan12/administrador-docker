@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dockdash"
+version = "1.0.0"
+description = "Panel web para administrar contenedores Docker: estado, recursos, registros e inicio/parada/reinicio"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "docker>=7.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "httpx>=0.27"]
+
+[project.scripts]
+dockdash = "dockdash.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["dockdash*"]
+
+[tool.setuptools.package-data]
+dockdash = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
